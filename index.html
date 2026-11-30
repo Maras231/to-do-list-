@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rider Dev · Shared Task Board</title>
+<style>
+:root{--bg:#0b0e14;--panel:#121722;--panel2:#171e2b;--line:#283244;--text:#edf2fa;--muted:#8793a7;--red:#ff6672;--yellow:#f4c45e;--green:#57d6a0;--purple:#ad98ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#1b2134,transparent 36%),radial-gradient(ellipse at 100% 20%,#1b1830,transparent 30%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:32px 22px 65px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:32px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#ff6472,#a78bfa);display:grid;place-items:center;font-size:22px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--muted);font-weight:850}.brand h1{font-size:19px;margin:0}.status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:var(--yellow)}.dot.online{background:var(--green);box-shadow:0 0 9px var(--green)}.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}.hero h2{font-size:clamp(28px,4vw,39px);line-height:1.1;letter-spacing:-1.4px;margin:7px 0}.hero p{margin:0;color:var(--muted)}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:10px;font-weight:750;font-size:12px}.btn:hover{border-color:#65738d;transform:translateY(-1px)}.primary{background:linear-gradient(135deg,#ff6472,#e84f77);border:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:25px 0}.stat{background:#121722d9;border:1px solid var(--line);border-radius:14px;padding:15px 17px}.stat small{color:var(--muted);font-size:10px;font-weight:850;letter-spacing:1px}.num{font-size:27px;font-weight:850;letter-spacing:-1px}.sub{font-size:11px;color:var(--muted)}.progress{height:5px;background:#293244;border-radius:9px;margin-top:10px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#ff6472,#ad98ff)}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:27px 0 13px}.tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--line);background:#10151e;border-radius:11px}.tab{border:0;background:transparent;color:var(--muted);padding:8px 12px;border-radius:8px;font-size:11px;font-weight:800}.tab.active{background:#293348;color:white}.tools{display:flex;gap:8px;flex:1;justify-content:flex-end}.search,.field input,.field textarea,.field select,.loginbox input{background:#0d131d;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:10px 12px;outline:none}.search{max-width:250px;width:100%}.search:focus,input:focus,textarea:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #ad98ff18}.listhead{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;font-weight:850;letter-spacing:1px;text-transform:uppercase;padding:10px 5px}.tasklist{display:flex;flex-direction:column;gap:9px}.task{display:grid;grid-template-columns:23px minmax(0,1fr) auto;gap:12px;align-items:start;background:linear-gradient(110deg,#141b27,#111722);border:1px solid var(--line);border-radius:13px;padding:14px 15px}.task:hover{border-color:#46536a}.task.done .tasktitle{text-decoration:line-through;color:#7e8a9e}.check{appearance:none;width:18px;height:18px;border:1.5px solid #59677e;border-radius:6px;margin:2px 0 0;background:#0d121b;cursor:pointer}.check:checked{background:var(--green);border-color:var(--green)}.check:checked:after{content:"✓";display:block;color:#07130e;font-weight:900;text-align:center;line-height:16px}.tasktitle{font-weight:780;font-size:14px}.desc{white-space:pre-wrap;color:var(--muted);font-size:12px;margin-top:5px}.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.pill{font-size:9px;font-weight:900;letter-spacing:.5px;padding:4px 7px;border-radius:6px;background:#252e3d;color:#b5c1d3}.pill.red{background:#ff66721b;color:#ff8790}.pill.yellow{background:#f4c45e1b;color:#f4c45e}.pill.green{background:#57d6a01b;color:#57d6a0}.pill.id{background:#29263d;color:#c2b2ff}.taskbuttons{display:flex;gap:4px}.iconbtn{width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:#a6b1c2}.iconbtn:hover{background:#293244;color:white}.empty{border:1px dashed #354054;border-radius:14px;text-align:center;padding:40px;color:var(--muted)}.empty b{display:block;color:var(--text)}.footer{margin-top:22px;color:#667287;font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.overlay{position:fixed;inset:0;background:#05070bd9;backdrop-filter:blur(7px);display:none;place-items:center;padding:18px;z-index:5}.overlay.show{display:grid}.modal,.loginbox{width:min(560px,100%);background:#151c29;border:1px solid #354054;border-radius:17px;padding:22px;box-shadow:0 25px 90px #0009}.modal h3,.loginbox h2{margin:0 0 16px}.field{display:flex;flex-direction:column;gap:5px;margin:11px 0}.field label{font-size:10px;color:var(--muted);font-weight:850;letter-spacing:.8px}.field input,.field textarea,.field select{width:100%}.field textarea{min-height:110px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.loginbox{width:min(420px,100%)}.loginbox p{font-size:12px;color:var(--muted)}.loginbox input{width:100%;margin:7px 0}.loginbox .btn{width:100%;margin-top:9px}.hidden{display:none!important}.history{margin-top:28px;background:#121722b8;border:1px solid var(--line);border-radius:14px;overflow:hidden}.history summary{padding:15px 17px;cursor:pointer;font-size:12px;font-weight:850}.historylist{border-top:1px solid var(--line);padding:8px 16px 14px;max-height:300px;overflow:auto}.historyitem{padding:9px 0;border-bottom:1px solid #242d3b;font-size:11px;color:var(--muted)}.historyitem b{color:#e6ebf4}.historyitem:last-child{border:0}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,18px);opacity:0;background:#202b3b;border:1px solid #43516a;padding:10px 14px;border-radius:10px;font-size:12px;transition:.2s;pointer-events:none;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}.hint{font-size:10px;color:#78869b}
+@media(max-width:680px){.wrap{padding:22px 14px 45px}.hero{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.tools{justify-content:stretch}.search{max-width:none}.toolbar{align-items:stretch}.task{grid-template-columns:22px minmax(0,1fr)}.taskbuttons{grid-column:2}.grid2{grid-template-columns:1fr}.top .status span:not(.dot){display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">🏍</div><div><div class="eyebrow">SHARED PROJECT WORKSPACE</div><h1>Rider Dev <span style="color:#8793a7;font-weight:500">/ Task Board</span></h1></div></div>
+ <div class="status"><i class="dot" id="statusDot"></i><span id="statusText">Łączenie…</span><button class="btn" id="logoutBtn" style="padding:7px 10px">Wyloguj</button></div>
+</header>
+<section class="hero"><div><div class="eyebrow">WSPÓLNY PLAN ROZWOJU GRY</div><h2>Od pomysłu do <span style="color:#ff737d">gotowej gry.</span></h2><p>Zmiany synchronizują się na żywo między Wami.</p></div><div class="actions"><button class="btn" id="exportBtn">↓ Eksportuj</button><button class="btn primary" id="addBtn">＋ Dodaj zadanie</button></div></section>
+<section class="stats">
+ <div class="stat"><small>WSZYSTKIE ZADANIA</small><div class="num" id="total">0</div><div class="sub">Cały backlog projektu</div></div>
+ <div class="stat"><small>DO ZROBIENIA</small><div class="num" id="remaining">0</div><div class="sub">Czeka na realizację</div></div>
+ <div class="stat"><small>UKOŃCZONE</small><div class="num" id="completed">0</div><div class="sub">Dobra robota!</div></div>
+ <div class="stat"><small>POSTĘP PROJEKTU</small><div class="num" id="percent">0%</div><div class="progress"><span id="progressBar" style="width:0%"></span></div></div>
+</section>
+<div class="toolbar"><div class="tabs" id="tabs"><button class="tab active" data-filter="all">Wszystkie</button><button class="tab" data-filter="active">Aktywne</button><button class="tab" data-filter="done">Ukończone</button></div><div class="tools"><input class="search" id="search" placeholder="⌕ Szukaj zadania…"><select class="search" id="sort" style="max-width:145px"><option value="priority">Priorytet</option><option value="newest">Najnowsze</option><option value="oldest">Najstarsze</option><option value="name">Nazwa A–Z</option></select></div></div>
+<div class="listhead"><span>Lista zadań</span><span id="countLabel">0 pozycji</span></div><div class="tasklist" id="taskList"></div>
+<details class="history" open><summary>◷ HISTORIA ZMIAN <span style="color:var(--muted);font-weight:500">· kto i co zmienił</span></summary><div class="historylist" id="historyList"><div class="hint">Historia pojawi się po połączeniu z bazą.</div></div></details>
+<div class="footer"><span>RIDER DEV · SHARED TASK BOARD</span><span id="syncInfo">Oczekiwanie na konfigurację bazy danych.</span></div>
+</div>
+
+<div class="overlay" id="loginOverlay"><form class="loginbox" id="loginForm"><div class="eyebrow">RIDER DEV · PRIVATE ACCESS</div><h2>Witajcie z powrotem.</h2><p>Użyjcie wspólnego adresu e-mail i hasła skonfigurowanego w Supabase. Na każdym komputerze możecie wpisać własny podpis do historii zmian.</p><input id="email" type="email" placeholder="Wspólny adres e-mail" required><input id="password" type="password" placeholder="Wspólne hasło" required><input id="nickname" maxlength="32" placeholder="Twój podpis, np. Kuba" required><button class="btn primary" type="submit">Zaloguj do tablicy</button><div class="hint" id="loginError" style="margin-top:10px"></div></form></div>
+
+<div class="overlay" id="taskOverlay"><form class="modal" id="taskForm"><h3 id="modalTitle">Dodaj zadanie</h3><input type="hidden" id="editId"><div class="field"><label for="title">Nazwa zadania *</label><input id="title" maxlength="140" required placeholder="Np. Dodać system osiągnięć"></div><div class="grid2"><div class="field"><label for="taskCode">ID / numer</label><input id="taskCode" maxlength="30" placeholder="Np. T-036"></div><div class="field"><label for="priority">Priorytet</label><select id="priority"><option value="red">🔴 Wysoki</option><option value="yellow">🟡 Średni</option><option value="green">🟢 Niski</option></select></div></div><div class="field"><label for="description">Opis / notatki</label><textarea id="description" placeholder="Szczegóły, pomysły, kryteria ukończenia…"></textarea></div><div class="modalfoot"><button type="button" class="btn" id="cancelBtn">Anuluj</button><button class="btn primary" type="submit">Zapisz zadanie</button></div></form></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// 1) Wklej tutaj Project URL i anon/public key z Supabase (Project Settings → API).
+const SUPABASE_URL = "https://qjychghbhlvdegjdcamx.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_hOq33CWRWzDu6Wk5VhPPQQ_f1iMt7g7";
+
+const SEED_TASKS=[
+{code:"T-031",title:"Tutorial tylko dla nowych graczy",priority:"red",description:""},
+{code:"T-032",title:"Better looking leaderboard",priority:"red",description:"Master prompt – reference image."},
+{code:"T-033",title:"Zmienić wygląd przycisku odpowiadającego za powrót do menu głównego",priority:"red",description:""},
+{code:"T-034",title:"Urozmaicić rozgrywkę na Endless + usunąć przycisk z lewej strony",priority:"red",description:""},
+{code:"T-034 - 1",title:"RANDOM EVENT co 5 minut",priority:"yellow",description:`Event → przerwa → event.
+
+Przebieg:
+1. 3 sekundy przed eventem pojawia się ostrzeżenie.
+2. Krótki efekt dźwiękowy i animacja ekranu.
+3. Na ekranie pojawia się nazwa eventu.
+4. Następuje specjalna zmiana fizyki lub generowania trasy.
+5. Przez cały event widoczny jest mały licznik czasu.
+6. Po zakończeniu animacja przejścia do normalnej rozgrywki.
+
+Ważne zasady:
+• Eventy nie mogą powtarzać się dwa razy pod rząd.
+• Niektóre eventy powinny być rzadsze od innych.
+• Event nie może generować niemożliwych do przejechania sekwencji.
+• Każdy event powinien mieć własne efekty wizualne i dźwiękowe.
+• Trudniejsze eventy mogą dawać dodatkowy bonus punktowy.
+• W multiplayerze wszyscy gracze muszą otrzymywać ten sam event w tym samym czasie.
+• Event powinien być zsynchronizowany z serwerem, a nie losowany niezależnie przez każdego klienta.`},
+{code:"T-035",title:"MVP MECZU – wyróżnienia po zakończeniu meczu",priority:"red",description:`Oprócz standardowego podium wprowadzić wyróżnienia:
+• MOST SKILLED – najwięcej punktów za triki.
+• SURVIVOR – najmniej śmierci.
+• SPEED DEMON – najlepszy czas.
+• RISK TAKER – najwięcej Near Miss.
+• COMBO MASTER – najwyższe combo.
+
+Cel: nie tylko zwycięzca ma szansę zostać wyróżniony.`}
+];
+let db=null,user=null,tasks=[],history=[],filter="all",nickname=localStorage.getItem("riderNickname")||"";
+const $=id=>document.getElementById(id);
+const priorityOrder={red:0,yellow:1,green:2};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2200)}
+function setStatus(ok,msg){$("statusDot").classList.toggle("online",ok);$("statusText").textContent=msg}
+function configured(){return !SUPABASE_URL.includes("WKLEJ_TUTAJ")&&!SUPABASE_ANON_KEY.includes("WKLEJ_TUTAJ")&&window.supabase}
+function showLogin(){ $("loginOverlay").classList.add("show");$("logoutBtn").classList.add("hidden"); }
+function hideLogin(){ $("loginOverlay").classList.remove("show");$("logoutBtn").classList.remove("hidden"); }
+async function init(){
+ if(!configured()){setStatus(false,"Wymagana konfiguracja");$("syncInfo").textContent="Uzupełnij SUPABASE_URL i SUPABASE_ANON_KEY w kodzie HTML.";showLogin();$("loginError").textContent="Najpierw skonfiguruj Supabase zgodnie z instrukcją dołączoną do plików.";return}
+ db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ const {data:{session}}=await db.auth.getSession();
+ if(session){user=session.user;nickname=nickname||"Użytkownik";await startApp()}else showLogin();
+ db.auth.onAuthStateChange(async(_event,session)=>{if(session&&!user){user=session.user;await startApp()}else if(!session){user=null;tasks=[];history=[];render();showLogin()}});
+}
+async function startApp(){
+ hideLogin();setStatus(true,"Łączenie z bazą…");
+ $("syncInfo").textContent="Synchronizacja w czasie rzeczywistym aktywna.";
+ const {data,error}=await db.from("tasks").select("*").order("created_at",{ascending:true});
+ if(error){setStatus(false,"Błąd bazy");toast("Nie udało się pobrać zadań: "+error.message);return}
+ tasks=data||[];
+ // Jednorazowe zasianie początkowych zadań, tylko gdy wspólna tabela jest pusta.
+ if(tasks.length===0){const seed=SEED_TASKS.map(t=>({...t,done:false,created_by:nickname,updated_by:nickname}));const res=await db.from("tasks").insert(seed).select();if(!res.error)tasks=res.data||[];else toast("Nie udało się dodać zadań startowych: "+res.error.message)}
+ await loadHistory();render();setStatus(true,"Połączono");
+ db.removeAllChannels();
+ db.channel("rider-tasks-live").on("postgres_changes",{event:"*",schema:"public",table:"tasks"},async()=>{await refreshTasks()}).on("postgres_changes",{event:"*",schema:"public",table:"task_history"},async()=>{await loadHistory()}).subscribe(status=>{if(status==="SUBSCRIBED")setStatus(true,"Na żywo")});
+}
+async function refreshTasks(){const {data,error}=await db.from("tasks").select("*").order("created_at",{ascending:true});if(!error){tasks=data||[];render()}}
+async function loadHistory(){const {data,error}=await db.from("task_history").select("*").order("created_at",{ascending:false}).limit(60);if(!error){history=data||[];renderHistory()}}
+async function logAction(action,task,details=""){
+ const {error}=await db.from("task_history").insert({action,task_code:task?.code||"",task_title:task?.title||"",actor_name:nickname,details});
+ if(error)console.warn("History insert failed",error.message);
+}
+function render(){
+ const total=tasks.length,done=tasks.filter(t=>t.done).length,pct=total?Math.round(done/total*100):0;
+ $("total").textContent=total;$("remaining").textContent=total-done;$("completed").textContent=done;$("percent").textContent=pct+"%";$("progressBar").style.width=pct+"%";
+ let q=$("search").value.toLocaleLowerCase("pl"),arr=tasks.filter(t=>(filter==="all"||(filter==="done"?t.done:!t.done))&&[t.title,t.code,t.description].join(" ").toLocaleLowerCase("pl").includes(q));
+ const sort=$("sort").value;arr.sort((a,b)=>sort==="priority"?(priorityOrder[a.priority]-priorityOrder[b.priority]||new Date(a.created_at)-new Date(b.created_at)):sort==="newest"?new Date(b.created_at)-new Date(a.created_at):sort==="oldest"?new Date(a.created_at)-new Date(b.created_at):a.title.localeCompare(b.title,"pl"));
+ $("countLabel").textContent=arr.length+" "+(arr.length===1?"pozycja":"pozycji");
+ $("taskList").innerHTML=arr.length?arr.map(t=>`<article class="task ${t.done?"done":""}"><input class="check" type="checkbox" data-check="${esc(t.id)}" ${t.done?"checked":""} aria-label="Ukończone"><div><div class="tasktitle">${esc(t.title)}</div>${t.description?`<div class="desc">${esc(t.description)}</div>`:""}<div class="meta">${t.code?`<span class="pill id">${esc(t.code)}</span>`:""}<span class="pill ${esc(t.priority)}">${t.priority==="red"?"🔴 WYSOKI":t.priority==="yellow"?"🟡 ŚREDNI":"🟢 NISKI"}</span>${t.done?'<span class="pill green">✓ UKOŃCZONE</span>':""}<span class="pill">Ostatnio: ${esc(t.updated_by||t.created_by||"—")}</span></div></div><div class="taskbuttons"><button class="iconbtn" title="Edytuj" data-edit="${esc(t.id)}">✎</button><button class="iconbtn" title="Usuń" data-delete="${esc(t.id)}">⌫</button></div></article>`).join(""):'<div class="empty"><b>Tu jest na razie pusto</b>Nie znaleziono zadań w tym widoku.</div>';
+}
+function renderHistory(){
+ $("historyList").innerHTML=history.length?history.map(h=>`<div class="historyitem"><b>${esc(h.actor_name||"Użytkownik")}</b> · ${esc(h.action)} ${h.task_code?`<b>${esc(h.task_code)}</b>`:""} ${esc(h.task_title||"")} <span>— ${new Date(h.created_at).toLocaleString("pl-PL")}</span>${h.details?`<div>${esc(h.details)}</div>`:""}</div>`).join(""):'<div class="hint">Brak zmian do wyświetlenia.</div>';
+}
+function openModal(t){$("taskForm").reset();$("editId").value=t?.id||"";$("modalTitle").textContent=t?"Edytuj zadanie":"Dodaj zadanie";$("title").value=t?.title||"";$("taskCode").value=t?.code||"";$("priority").value=t?.priority||"red";$("description").value=t?.description||"";$("taskOverlay").classList.add("show");setTimeout(()=>$("title").focus(),50)}
+function closeModal(){$("taskOverlay").classList.remove("show")}
+$("addBtn").onclick=()=>openModal();$("cancelBtn").onclick=closeModal;
+$("taskOverlay").onclick=e=>{if(e.target===$("taskOverlay"))closeModal()};
+$("taskForm").onsubmit=async e=>{
+ e.preventDefault();if(!db||!user)return;
+ const id=$("editId").value,old=tasks.find(t=>t.id===id),data={code:$("taskCode").value.trim(),title:$("title").value.trim(),priority:$("priority").value,description:$("description").value.trim(),updated_by:nickname};
+ let res;
+ if(old)res=await db.from("tasks").update(data).eq("id",id).select().single();
+ else res=await db.from("tasks").insert({...data,done:false,created_by:nickname}).select().single();
+ if(res.error){toast("Błąd zapisu: "+res.error.message);return}
+ await logAction(old?"Edytowano zadanie":"Dodano zadanie",res.data);
+ await refreshTasks();await loadHistory();closeModal();toast(old?"Zadanie zaktualizowane":"Dodano zadanie");
+};
+$("taskList").addEventListener("change",async e=>{
+ if(!e.target.matches("[data-check]"))return;const t=tasks.find(x=>x.id===e.target.dataset.check);if(!t)return;
+ const done=e.target.checked,{data,error}=await db.from("tasks").update({done,updated_by:nickname}).eq("id",t.id).select().single();
+ if(error){toast("Błąd: "+error.message);return}await logAction(done?"Ukończono zadanie":"Przywrócono zadanie",data);await refreshTasks();await loadHistory();
+});
+$("taskList").addEventListener("click",async e=>{
+ const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");
+ if(edit){const t=tasks.find(x=>x.id===edit.dataset.edit);if(t)openModal(t)}
+ if(del){const t=tasks.find(x=>x.id===del.dataset.delete);if(t&&confirm(`Usunąć zadanie „${t.title}”?`)){const {error}=await db.from("tasks").delete().eq("id",t.id);if(error){toast("Błąd usuwania: "+error.message);return}await logAction("Usunięto zadanie",t);await refreshTasks();await loadHistory();toast("Zadanie usunięte")}}
+});
+$("tabs").onclick=e=>{const b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()};
+$("search").oninput=render;$("sort").onchange=render;
+$("loginForm").onsubmit=async e=>{e.preventDefault();if(!configured())return;const name=$("nickname").value.trim();if(!name){$("loginError").textContent="Wpisz podpis, który będzie widoczny w historii.";return}nickname=name;localStorage.setItem("riderNickname",name);$("loginError").textContent="Logowanie…";const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)$("loginError").textContent="Nie udało się zalogować: "+error.message};
+$("logoutBtn").onclick=async()=>{if(db)await db.auth.signOut()};
+$("exportBtn").onclick=()=>{const content="# RIDER DEV – TASK LIST\n\n"+tasks.map(t=>`- [${t.done?"x":" "}] ${t.code?"**"+t.code+"** ":""}${t.title} (${t.priority==="red"?"Wysoki":t.priority==="yellow"?"Średni":"Niski"})${t.description?"\n\n"+t.description:""}`).join("\n\n");const a=document.createElement("a"),url=URL.createObjectURL(new Blob([content],{type:"text/markdown;charset=utf-8"}));a.href=url;a.download="rider-dev-todo.md";a.click();URL.revokeObjectURL(url)};
+init();
+</script>
+</body></html>
